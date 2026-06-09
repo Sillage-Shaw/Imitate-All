@@ -164,7 +164,7 @@ def eval_bc(config, ckpt_name, env: CommonEnv):
     # evaluation loop
     if hasattr(policy, "eval"):
         policy.eval()
-    env_max_reward = 0
+    env_max_reward = config.get("env_max_reward", 0)
     episode_returns = []
     highest_rewards = []
     num_rollouts = 0
@@ -182,7 +182,7 @@ def eval_bc(config, ckpt_name, env: CommonEnv):
         action_list = []
         rewards = []
         time_base = int(1e6)
-        coder = AvCoder(time_base=time_base, async_encode=True)
+        coder = AvCoder(time_base=time_base)
         factor = int(1e9 / time_base)
         with torch.inference_mode():
             logger.info("Reset environment...")

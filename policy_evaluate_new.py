@@ -145,7 +145,7 @@ def eval_bc(config, ckpt_name, env: CommonEnv):
     # evaluation loop
     if hasattr(policy, "eval"):
         policy.eval()
-    env_max_reward = 0
+    env_max_reward = config.get("env_max_reward", 0)
     episode_returns = []
     highest_rewards = []
     num_rollouts = 0

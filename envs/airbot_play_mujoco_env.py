@@ -1,7 +1,10 @@
 import collections
 import importlib
 import time
+
+import numpy as np
 import dm_env
+
 from discoverse.robots_env.airbot_play_base import AirbotPlayCfg
 from discoverse.task_base import AirbotPlayTaskBase
 
@@ -49,6 +52,10 @@ class MujocoEnv:
             discount=None,
             observation=obs,
         )
+
+    def _get_obs(self):
+        raw_obs = self.exec_node.getObservation()
+        return self._process_obs(raw_obs, self._camera_names)
 
     def step(
         self,

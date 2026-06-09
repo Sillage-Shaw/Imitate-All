@@ -141,13 +141,11 @@ dmypy.json
 
 my_ckpt/
 eval_results/
-configurations/task_configs/*
-!configurations/task_configs/template.py
-!configurations/task_configs/example_task.py
-!configurations/task_configs/loader.py
-!configurations/task_configs/config_augmentation/
-!configurations/task_configs/config_tools/
-!configurations/task_configs/airbots/
+
+# DISCOVERSE large binary assets
+DISCOVERSE/models/3dgs/
+DISCOVERSE/data/
+DISCOVERSE/submodules/
 test.*
 test/
 demonstrations/
